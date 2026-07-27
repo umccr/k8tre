@@ -1,0 +1,14 @@
+project:
+  name: test1
+  description: test1
+  reference: test1
+users:
+- username: test1
+  given_name: test
+  family_name: test
+  affiliation: test
+  email: marko.malenic@umccr.org
+  start_date: '2026-07-28'
+  expiry_date: '2026-07-29'
+  enabled: true
+  password: test
