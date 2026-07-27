@@ -10,3 +10,4 @@
 
 # Protect the CODEOWNERS file
 /.github/CODEOWNERS @k8tre/k8tre-admin
+/projects/test @lsc-sde-crates/devops_admin
