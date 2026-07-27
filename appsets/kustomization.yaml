@@ -18,6 +18,8 @@ resources:
   - agnostics/secret-store.yaml
   - agnostics/storage-class.yaml
   - agnostics/object-storage.yaml
+  # Disabled for now.
+  #- agnostics/ad.yaml
   - federation/cr8tor.yaml
   - identity/keycloak.yaml
   - identity/backend.yaml
@@ -36,5 +38,5 @@ patches:
         value:
           - jsonPointers:
               - /spec/syncPolicy
-              - /spec/source/targetRevision
+              #- /spec/source/targetRevision
               

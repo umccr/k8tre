@@ -127,3 +127,46 @@ c.KubeSpawner.enable_user_namespaces = True
 # Additional settings that were in 04-custom-templates.py
 c.JupyterHub.allow_named_servers = False
 c.JupyterHub.redirect_to_server = False
+
+# Add Kerberos keytab and configuration, if enabled
+# UMCCR: the AD/Samba component (agnostics/ad) is not deployed in this fork, so the
+# keytab and krb5.conf ConfigMaps do not exist. They are marked optional so that
+# singleuser pods still start; without optional=true a missing ConfigMap leaves the
+# pod stuck in ContainerCreating and all spawns fail.
+c.KubeSpawner.environment["KRB5_KTNAME"] = "/keytab/keytab"
+c.KubeSpawner.volumes.append({
+  "name": "keytab",
+  "configMap": {
+    "name": "{username}.keytab",
+    "optional": True,
+    "items": [
+      {
+        "key": "keytab",
+        "path": "keytab",
+      }
+    ]
+  }
+})
+c.KubeSpawner.volume_mounts.append({
+  "mountPath": "/keytab",
+  "name": "keytab",
+})
+c.KubeSpawner.volumes.append({
+  "name": "krb5",
+  "configMap": {
+    "name": "krb5.conf",
+    "optional": True,
+    "items": [
+      {
+        "key": "config",
+        "path": "config",
+      }
+    ]
+  }
+})
+c.KubeSpawner.volume_mounts.append({
+  "mountPath": "/etc/krb5.conf",
+  "name": "krb5",
+  "subPath": "config"
+})
+
