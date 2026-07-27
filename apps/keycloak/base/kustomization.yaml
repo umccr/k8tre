@@ -13,13 +13,15 @@ resources:
   - postgres.yaml
 
   # Custom resources
-#  - identity-management/users.yaml
-#  - identity-management/groups.yaml
-#  - identity-management/projects.yaml
-#  - identity-management/keycloak.yaml
+  # The identity.k8tre.io / research.k8tre.io CRDs must exist in the cluster
+  # before these apply, otherwise the sync fails with unknown types.
+  - identity-management/users.yaml
+  - identity-management/groups.yaml
+  - identity-management/projects.yaml
+  - identity-management/keycloak.yaml
 
-#patches:
-#  - path: projects-patch.yaml
+patches:
+  - path: projects-patch.yaml
 
 helmCharts:
   - name: keycloakx

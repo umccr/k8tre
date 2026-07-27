@@ -9,6 +9,8 @@ metadata:
     alb.ingress.kubernetes.io/scheme: internal
     alb.ingress.kubernetes.io/ssl-redirect: "443"
     alb.ingress.kubernetes.io/target-type: instance
+    # The Gateway listeners are restricted to `*.${DOMAIN}`.
+    alb.ingress.kubernetes.io/success-codes: "200,404"
     external-dns.alpha.kubernetes.io/hostname: "*.${DOMAIN}"
   name: internal-gateway-ingress
   namespace: gateway

@@ -6,6 +6,7 @@ resources:
   - certificate.yaml
   - gitea-external-secrets.yaml
   - gitea-db-external-secret.yaml
+  - gitea-oidc-external-secret.yaml
   - gitea-oauth-config-job.yaml
   - postgres.yaml
   - network/cnpol-allow-from-ingress.yaml

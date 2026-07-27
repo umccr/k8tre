@@ -31,3 +31,23 @@ spec:
         protocol: rdp
         resolution: "1920x1080"
         desktop: "ubuntu-mate"
+
+---
+# hypertension was missing from this patch upstream, so it kept an
+# unsubstituted JUPYTERHUB_URL_PLACEHOLDER and a hardcoded guacamole.dev-k8tre.org.
+apiVersion: research.k8tre.io/v1alpha1
+kind: Project
+metadata:
+  name: hypertension
+spec:
+  apps:
+    - name: jupyterhub
+      url: "https://jupyter.${DOMAIN}/hub"
+      type: jupyterhub
+    - name: guacamole
+      url: "https://guacamole.${DOMAIN}"
+      type: vdi
+      config:
+        protocol: rdp
+        resolution: "1920x1080"
+        desktop: "ubuntu-mate"
