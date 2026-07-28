@@ -1,0 +1,11 @@
+source:
+  name: test
+  type: postgresql
+  url: example.com
+  credentials:
+    provider: AWS Secrets Manager
+    password_key: test
+    username_key: test
+destination:
+  type: postgresql
+  url: example.com
